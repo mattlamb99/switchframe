@@ -81,7 +81,7 @@ node_modules_check:
 dev: build-server node_modules_check
 	@trap 'kill 0' EXIT; \
 		./bin/switchframe & \
-		cd ui && npm run dev & \
+		cd ui && npm run dev -- --host $${SWITCHFRAME_UI_HOST:-localhost} & \
 		wait
 
 # Demo mode: 4 H.264 cameras + 2 raw MXL sources (exercises full pipeline)
@@ -108,7 +108,7 @@ demo: build-server node_modules_check
 		else \
 			./bin/switchframe --demo --srt-listen :6464 --srt-output-ports 7464-7467 --format 1080p24 --frame-sync --frc-quality mcfi --scte35 --captions --preview-proxy $$CF_FLAG $$CERT_FLAGS & \
 		fi; \
-		cd ui && npm run dev & \
+		cd ui && npm run dev -- --host $${SWITCHFRAME_UI_HOST:-localhost} & \
 		wait
 
 # CEF sidecar (HTML5 graphics) bootstrap for macOS dev.
@@ -144,7 +144,7 @@ demo-cef: build-server cef-sidecar node_modules_check
 		else \
 			./bin/switchframe --demo --srt-listen :6464 --srt-output-ports 7464-7467 --format 1080p24 --frame-sync --frc-quality mcfi --scte35 --captions --preview-proxy $$CEF_FLAGS $$CERT_FLAGS & \
 		fi; \
-		cd ui && npm run dev & \
+		cd ui && npm run dev -- --host $${SWITCHFRAME_UI_HOST:-localhost} & \
 		wait
 
 # Generate synthetic ASR test fixtures (macOS only -- uses `say`).
@@ -190,7 +190,7 @@ demo-captions: build-server build-asr-sidecar-whisper node_modules_check
 		else \
 			./bin/switchframe --demo --srt-listen :6464 --srt-output-ports 7464-7467 --format 1080p24 --frame-sync --frc-quality mcfi --scte35 --captions --preview-proxy $$ASR_FLAGS $$CERT_FLAGS & \
 		fi; \
-		cd ui && npm run dev & \
+		cd ui && npm run dev -- --host $${SWITCHFRAME_UI_HOST:-localhost} & \
 		wait
 
 # Demo with BOTH live AI captions AND HTML5 graphics (CEF sidecar).
@@ -217,7 +217,7 @@ demo-advanced: build-server build-asr-sidecar-whisper cef-sidecar node_modules_c
 		else \
 			./bin/switchframe --demo --srt-listen :6464 --srt-output-ports 7464-7467 --format 1080p24 --frame-sync --frc-quality mcfi --scte35 --captions --preview-proxy $$ASR_FLAGS $$CEF_FLAGS $$CERT_FLAGS & \
 		fi; \
-		cd ui && npm run dev & \
+		cd ui && npm run dev -- --host $${SWITCHFRAME_UI_HOST:-localhost} & \
 		wait
 
 # Generate mkcert certificate for trusted HTTP/3 dev mode

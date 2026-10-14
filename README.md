@@ -73,17 +73,34 @@ Open **http://localhost:5173**. Four simulated cameras + two SRT sources with fu
 <summary>Prerequisites</summary>
 <br>
 
-Go 1.25+, Node.js 22+, and codec development libraries.
+Go 1.25+, Node.js 22+, codec development libraries, and the `ffmpeg` CLI (`make demo` uses it to generate demo media).
 
 **macOS**
 ```bash
-brew install ffmpeg fdk-aac pkg-config
+brew install ffmpeg fdk-aac opus opusfile pkg-config
 ```
 
 **Debian / Ubuntu**
+
+`libfdk-aac-dev` is not in the default repositories: enable `multiverse` on Ubuntu (`sudo add-apt-repository multiverse`) or `non-free` on Debian first.
+
 ```bash
-sudo apt install libavcodec-dev libavutil-dev libavformat-dev libswscale-dev libswresample-dev libx264-dev libfdk-aac-dev pkg-config
+sudo apt install ffmpeg libavcodec-dev libavutil-dev libavformat-dev libswscale-dev libswresample-dev libx264-dev libfdk-aac-dev libopus-dev libopusfile-dev pkg-config
 ```
+
+</details>
+
+<details>
+<summary>Accessing the dev UI from another machine</summary>
+<br>
+
+The Vite dev server binds to `localhost` by default. To bind all interfaces:
+
+```bash
+SWITCHFRAME_UI_HOST=0.0.0.0 make demo
+```
+
+Browsers only treat `localhost` and HTTPS origins as secure contexts. Over plain `http://<host>:5173`, WebCodecs, WebTransport, and SharedArrayBuffer are unavailable: control state still loads via REST polling, but video shows "Browser Not Supported". For testing, Chrome can treat the origin as secure with `--unsafely-treat-insecure-origin-as-secure=http://<host>:5173`. For real deployments, serve the embedded UI with a TLS certificate (see [deployment](docs/operations/deployment.md)).
 
 </details>
 
