@@ -143,6 +143,7 @@ RUN sed -i 's/^Components: main$/Components: main non-free/' /etc/apt/sources.li
       ${CEF_LIBS} fonts-dejavu-core fonts-liberation \
  && rm -rf /var/lib/apt/lists/*
 COPY LICENSE /usr/share/doc/switchframe/LICENSE
+COPY server/graphics/textrender/fonts/OFL.txt /usr/share/licenses/inter/OFL.txt
 # The engine looks for switchframe-cef beside its own binary; the sidecar
 # finds libcef.so and its resources beside the link's target. The CEF
 # distribution changes only with CEF_VERSION, so it sits below the CUDA
@@ -162,6 +163,7 @@ COPY --from=cef /out/switchframe-cef /opt/switchframe-cef/bin/
 COPY cef-sidecar/demo-templates/ /opt/switchframe-cef/demo-templates/
 COPY --from=build-cpu /out/switchframe /usr/local/bin/switchframe
 COPY --from=build-cpu /out/licenses/ /usr/share/licenses/
+COPY --from=ui /app/ui/build/THIRD_PARTY_LICENSES.txt /app/ui/static/fonts/OFL-*.txt /usr/share/licenses/switchframe-ui/
 
 FROM runtime-base AS cuda
 ARG CUDA_VERSION
@@ -179,3 +181,4 @@ COPY --from=cef /out/switchframe-cef /opt/switchframe-cef/bin/
 COPY cef-sidecar/demo-templates/ /opt/switchframe-cef/demo-templates/
 COPY --from=build-cuda /out/switchframe /usr/local/bin/switchframe
 COPY --from=build-cuda /out/licenses/ /usr/share/licenses/
+COPY --from=ui /app/ui/build/THIRD_PARTY_LICENSES.txt /app/ui/static/fonts/OFL-*.txt /usr/share/licenses/switchframe-ui/
