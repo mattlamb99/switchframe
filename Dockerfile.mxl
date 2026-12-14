@@ -58,6 +58,9 @@ RUN curl -fsSLo /tmp/cef.tar.bz2 \
  && rm -f /opt/cef/Release/chrome-sandbox \
  && find /opt/cef/Resources/locales -type f ! -name en-US.pak -delete \
  && strip --strip-unneeded /opt/cef/Release/*.so*
+# CEF's own license and the credits of the Chromium code it contains. The
+# runtime stage copies only Release/ and Resources/, so these would be lost.
+RUN install -D -t /out/licenses/cef /opt/cef/LICENSE.txt /opt/cef/CREDITS.html
 # Only what CMakeLists.txt reads, so a template edit does not recompile the
 # sidecar. The test sources are among it: the test targets are configured
 # beside the binary, though only the binary is built.
@@ -149,6 +152,7 @@ COPY server/graphics/textrender/fonts/OFL.txt /usr/share/licenses/inter/OFL.txt
 # distribution changes only with CEF_VERSION, so it sits below the CUDA
 # layers; the sidecar binary and the templates go in the last stages.
 COPY --from=cef /opt/cef/Release/ /opt/cef/Resources/ /opt/switchframe-cef/bin/
+COPY --from=cef /out/licenses/ /usr/share/licenses/
 RUN ln -s /opt/switchframe-cef/bin/switchframe-cef /usr/local/bin/switchframe-cef
 EXPOSE 8080/udp 8080/tcp 9090/tcp
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
