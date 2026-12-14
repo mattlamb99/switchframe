@@ -10,13 +10,15 @@ This repository is MIT-licensed (see `LICENSE`). The following bundled or refere
 
 ## Fonts
 
-**Inter** (server-side text overlay) — see `server/graphics/textrender/fonts/OFL.txt` (SIL Open Font License).
+**Inter** (server-side text overlay, `server/graphics/textrender/fonts/`; UI webfont, `ui/static/fonts/`), **JetBrains Mono** and **Sora** (UI webfonts, `ui/static/fonts/`): SIL Open Font License 1.1. Each family's text sits beside its font files, `OFL.txt` for the Inter TTFs and `OFL-<family>.txt` for the webfonts.
 
 ## ONNX / segmentation
 
-**RobustVideoMatting MobileNetV3 weights** (`rvm_mobilenetv3_fp32_fixed.onnx`, not vendored — obtain per `server/models/README.md`): GNU General Public License v3.0, [upstream](https://github.com/PeterL1n/RobustVideoMatting).
+The models below are committed in `server/models/` and are not part of the container images. Upstream project, authors and source are listed in `server/models/README.md`.
 
-**U-2-Net** (optional `u2netp.onnx` experiments): Apache License 2.0, [upstream](https://github.com/xuebinqin/U-2-Net).
+**RobustVideoMatting MobileNetV3** (`rvm_mobilenetv3_fp32_fixed.onnx`): GNU General Public License v3.0, text in `server/models/LICENSE-RobustVideoMatting.txt`, [upstream](https://github.com/PeterL1n/RobustVideoMatting).
+
+**U-2-Net** (`u2netp.onnx`): Apache License 2.0, text in `server/models/LICENSE-U-2-Net.txt`, [upstream](https://github.com/xuebinqin/U-2-Net).
 
 ## Test media
 
